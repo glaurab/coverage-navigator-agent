@@ -1,0 +1,142 @@
+{
+  "HouseholdProfile": {
+    "$defs": {
+      "ImmigrationStatus": {
+        "description": "Coarse status buckets. Deliberately coarse: the agent must not collect\ndocument numbers or case details it does not need to screen.",
+        "enum": [
+          "us_citizen",
+          "lawfully_present",
+          "undocumented",
+          "unsure"
+        ],
+        "title": "ImmigrationStatus",
+        "type": "string"
+      },
+      "TaxFilingStatus": {
+        "enum": [
+          "single",
+          "married_filing_jointly",
+          "married_filing_separately",
+          "head_of_household",
+          "qualifying_surviving_spouse",
+          "does_not_file"
+        ],
+        "title": "TaxFilingStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Who is in the household, where they live, and what coverage they have.",
+    "properties": {
+      "county": {
+        "maxLength": 80,
+        "minLength": 1,
+        "title": "County",
+        "type": "string"
+      },
+      "has_current_health_coverage": {
+        "title": "Has Current Health Coverage",
+        "type": "boolean"
+      },
+      "household_size": {
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Household Size",
+        "type": "integer"
+      },
+      "immigration_status_summary": {
+        "$ref": "#/$defs/ImmigrationStatus"
+      },
+      "is_anyone_pregnant": {
+        "title": "Is Anyone Pregnant",
+        "type": "boolean"
+      },
+      "member_ages": {
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 1,
+        "title": "Member Ages",
+        "type": "array"
+      },
+      "recorded_at": {
+        "title": "Recorded At",
+        "type": "string"
+      },
+      "state_code": {
+        "maxLength": 2,
+        "minLength": 2,
+        "title": "State Code",
+        "type": "string"
+      },
+      "tax_filing_status": {
+        "$ref": "#/$defs/TaxFilingStatus"
+      }
+    },
+    "required": [
+      "household_size",
+      "member_ages",
+      "state_code",
+      "county",
+      "tax_filing_status",
+      "immigration_status_summary",
+      "is_anyone_pregnant",
+      "has_current_health_coverage"
+    ],
+    "title": "HouseholdProfile",
+    "type": "object"
+  },
+  "IncomeDetails": {
+    "additionalProperties": false,
+    "description": "Projected annual household MAGI and the figures behind it.\n\nMedi-Cal and Marketplace eligibility both run on *projected annual* modified\nadjusted gross income, not on last month's pay. Storing the monthly inputs\nalongside the annual projection keeps the arithmetic auditable when a\ncaseworker or the user disputes the result.",
+    "properties": {
+      "basis": {
+        "description": "How projected_annual_income_usd was derived: 'reported_annual' when the user gave an annual figure, 'monthly_x12' when it was extrapolated from the monthly inputs.",
+        "title": "Basis",
+        "type": "string"
+      },
+      "income_is_variable": {
+        "title": "Income Is Variable",
+        "type": "boolean"
+      },
+      "monthly_earned_income_usd": {
+        "maximum": 1000000,
+        "minimum": 0,
+        "title": "Monthly Earned Income Usd",
+        "type": "number"
+      },
+      "monthly_pre_tax_deductions_usd": {
+        "maximum": 1000000,
+        "minimum": 0,
+        "title": "Monthly Pre Tax Deductions Usd",
+        "type": "number"
+      },
+      "monthly_unearned_income_usd": {
+        "maximum": 1000000,
+        "minimum": 0,
+        "title": "Monthly Unearned Income Usd",
+        "type": "number"
+      },
+      "projected_annual_income_usd": {
+        "maximum": 12000000,
+        "minimum": 0,
+        "title": "Projected Annual Income Usd",
+        "type": "number"
+      },
+      "recorded_at": {
+        "title": "Recorded At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "monthly_earned_income_usd",
+      "monthly_unearned_income_usd",
+      "monthly_pre_tax_deductions_usd",
+      "projected_annual_income_usd",
+      "income_is_variable",
+      "basis"
+    ],
+    "title": "IncomeDetails",
+    "type": "object"
+  }
+}

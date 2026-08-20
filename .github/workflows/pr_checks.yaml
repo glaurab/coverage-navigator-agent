@@ -1,0 +1,158 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: PR Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    # No `paths` filter, on purpose. A secret can be committed in a README, a
+    # tfvars file or a notebook, and the scan below is worth nothing if the
+    # trigger excludes the paths people put secrets in by accident. The four
+    # jobs are cheap and three of them need no cloud credentials at all.
+
+jobs:
+  # Runs first in practice because it is the fastest and needs nothing: no
+  # Python, no uv sync, no Google Cloud authentication. A PR that leaks a
+  # credential should fail before the credential has been anywhere near a
+  # runner with a token on it.
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+      - name: Checkout code
+        # Full history: a secret that was committed and then removed in a later
+        # commit is still in the pack, and still needs rotating.
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        # The container rather than gitleaks-action@v2, which requires a
+        # GITLEAKS_LICENSE for organisation-owned repositories and fails closed
+        # without one -- a scan that stops working when the repo is transferred
+        # is not a control. Pinned by tag so a new rule set is something we
+        # adopt rather than something that happens to us.
+        run: |
+          docker run --rm -v "${PWD}:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 \
+            detect --source=/repo --config=/repo/.gitleaks.toml \
+            --redact --verbose --no-banner
+
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      # ruff (format + rules), ty (types) and codespell, configured in
+      # pyproject.toml. Same command a developer runs locally, so CI cannot
+      # disagree with the pre-commit hook about what passes.
+      - name: Run agents-cli lint
+        run: uvx google-agents-cli@1.4.0 lint
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # The exported tool contract is committed, so a change to a Pydantic
+      # model shows up in review as a change to schemas/. Generated files that
+      # nothing verifies drift, and a stale schema is worse than no schema
+      # because it is believed.
+      - name: Check the exported schemas are current
+        run: uv run python scripts/export_schemas.py --check
+
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive deployment/terraform
+
+      # -backend=false: this validates configuration, it does not touch state
+      # or need credentials. Both root modules, because a broken cicd module is
+      # only discovered at the worst possible moment otherwise.
+      - name: Validate single-project module
+        run: |
+          terraform -chdir=deployment/terraform/single-project init -backend=false -input=false
+          terraform -chdir=deployment/terraform/single-project validate
+
+      - name: Validate cicd module
+        run: |
+          terraform -chdir=deployment/terraform/cicd init -backend=false -input=false
+          terraform -chdir=deployment/terraform/cicd validate
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@v2'
+        with:
+          workload_identity_provider: 'projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/${{ secrets.WIF_POOL_ID }}/providers/${{ secrets.WIF_PROVIDER_ID }}'
+          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          create_credentials_file: true
+          project_id: ${{ vars.CICD_PROJECT_ID }}
+
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run unit tests
+        run: uv run pytest tests/unit
+
+      - name: Run integration tests
+        # Integration tests run the agent in-process; pytest doesn't load .env.
+        env:
+          GOOGLE_GENAI_USE_VERTEXAI: 'true'
+          GOOGLE_CLOUD_PROJECT: ${{ vars.CICD_PROJECT_ID }}
+          GOOGLE_CLOUD_LOCATION: global
+        run: uv run pytest tests/integration

@@ -1,0 +1,57 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Install once with `make hooks` (or `uvx pre-commit install`).
+#
+# Deliberately short. Hooks that take longer than a few seconds get bypassed
+# with --no-verify, and a hook that is routinely bypassed is worse than no hook
+# because it makes the CI failure a surprise. The slow checks -- the full test
+# suite, ty, terraform validate -- run in CI, where waiting is free.
+#
+# The one thing here that CI cannot do for you is the secret scan: by the time
+# CI sees a credential it is already pushed and must be rotated regardless of
+# what the pipeline says. That hook is the reason this file exists.
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0 # Same version .github/workflows/pr_checks.yaml runs.
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.1
+    hooks:
+      # Same ruff configuration as `agents-cli lint`, from pyproject.toml --
+      # including T20, which is what keeps `print` out of code that runs inside
+      # Agent Runtime, where stdout is not a log sink.
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        # The GitHub Actions workflows and the agents-cli manifest are parsed
+        # by machines that report the failure much later than this does.
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        # The corpus is fetched into artifacts/ by scripts/build_corpus.py and
+        # is not meant to be committed; this catches the mistake before the
+        # repository grows a permanent copy of it.
+        args: [--maxkb=512]

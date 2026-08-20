@@ -1,0 +1,455 @@
+{
+  "ApplicationDraft": {
+    "$defs": {
+      "ApplicationField": {
+        "additionalProperties": false,
+        "properties": {
+          "field_id": {
+            "title": "Field Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "needs_user_confirmation": {
+            "title": "Needs User Confirmation",
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/$defs/FieldSource"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field_id",
+          "label",
+          "value",
+          "source",
+          "needs_user_confirmation"
+        ],
+        "title": "ApplicationField",
+        "type": "object"
+      },
+      "FieldSource": {
+        "description": "Where a drafted value came from. ``INFERRED`` and ``MISSING`` both mean\na human must look before anything is filed.",
+        "enum": [
+          "household_profile",
+          "income_details",
+          "eligibility_findings",
+          "inferred",
+          "missing"
+        ],
+        "title": "FieldSource",
+        "type": "string"
+      },
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "A draft, never a filing. Nothing here reaches an agency without HITL.",
+    "properties": {
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/ApplicationField"
+        },
+        "title": "Fields",
+        "type": "array"
+      },
+      "form_name": {
+        "title": "Form Name",
+        "type": "string"
+      },
+      "generated_at": {
+        "title": "Generated At",
+        "type": "string"
+      },
+      "program_id": {
+        "$ref": "#/$defs/ProgramId"
+      },
+      "unresolved_field_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unresolved Field Ids",
+        "type": "array"
+      }
+    },
+    "required": [
+      "program_id",
+      "form_name",
+      "fields"
+    ],
+    "title": "ApplicationDraft",
+    "type": "object"
+  },
+  "ApplicationField": {
+    "$defs": {
+      "FieldSource": {
+        "description": "Where a drafted value came from. ``INFERRED`` and ``MISSING`` both mean\na human must look before anything is filed.",
+        "enum": [
+          "household_profile",
+          "income_details",
+          "eligibility_findings",
+          "inferred",
+          "missing"
+        ],
+        "title": "FieldSource",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "field_id": {
+        "title": "Field Id",
+        "type": "string"
+      },
+      "label": {
+        "title": "Label",
+        "type": "string"
+      },
+      "needs_user_confirmation": {
+        "title": "Needs User Confirmation",
+        "type": "boolean"
+      },
+      "source": {
+        "$ref": "#/$defs/FieldSource"
+      },
+      "value": {
+        "title": "Value",
+        "type": "string"
+      }
+    },
+    "required": [
+      "field_id",
+      "label",
+      "value",
+      "source",
+      "needs_user_confirmation"
+    ],
+    "title": "ApplicationField",
+    "type": "object"
+  },
+  "DocumentChecklist": {
+    "$defs": {
+      "DocumentItem": {
+        "additionalProperties": false,
+        "description": "One thing the applicant has to produce.",
+        "properties": {
+          "accepted_alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Accepted Alternatives",
+            "type": "array"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "is_required": {
+            "title": "Is Required",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "why_needed": {
+            "title": "Why Needed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id",
+          "label",
+          "why_needed",
+          "is_required"
+        ],
+        "title": "DocumentItem",
+        "type": "object"
+      },
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "generated_at": {
+        "title": "Generated At",
+        "type": "string"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/DocumentItem"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "notes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Notes",
+        "type": "array"
+      },
+      "program_ids": {
+        "items": {
+          "$ref": "#/$defs/ProgramId"
+        },
+        "title": "Program Ids",
+        "type": "array"
+      }
+    },
+    "required": [
+      "program_ids",
+      "items"
+    ],
+    "title": "DocumentChecklist",
+    "type": "object"
+  },
+  "DocumentItem": {
+    "additionalProperties": false,
+    "description": "One thing the applicant has to produce.",
+    "properties": {
+      "accepted_alternatives": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Accepted Alternatives",
+        "type": "array"
+      },
+      "document_id": {
+        "title": "Document Id",
+        "type": "string"
+      },
+      "is_required": {
+        "title": "Is Required",
+        "type": "boolean"
+      },
+      "label": {
+        "title": "Label",
+        "type": "string"
+      },
+      "why_needed": {
+        "title": "Why Needed",
+        "type": "string"
+      }
+    },
+    "required": [
+      "document_id",
+      "label",
+      "why_needed",
+      "is_required"
+    ],
+    "title": "DocumentItem",
+    "type": "object"
+  },
+  "DraftReview": {
+    "$defs": {
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "The critic's verdict, consumed by the review loop's exit condition.",
+    "properties": {
+      "advisory_notes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Advisory Notes",
+        "type": "array"
+      },
+      "blocking_gaps": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Blocking Gaps",
+        "type": "array"
+      },
+      "completeness_score": {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "title": "Completeness Score",
+        "type": "number"
+      },
+      "is_ready_for_human_review": {
+        "title": "Is Ready For Human Review",
+        "type": "boolean"
+      },
+      "program_id": {
+        "$ref": "#/$defs/ProgramId"
+      }
+    },
+    "required": [
+      "program_id",
+      "is_ready_for_human_review",
+      "completeness_score"
+    ],
+    "title": "DraftReview",
+    "type": "object"
+  },
+  "EscalationRecord": {
+    "$defs": {
+      "EscalationReason": {
+        "description": "Why a human is needed. Every value maps to a documented handoff path.",
+        "enum": [
+          "out_of_scope_state",
+          "non_magi_pathway",
+          "complex_immigration_question",
+          "disputed_or_denied_determination",
+          "urgent_medical_need",
+          "user_requested_human",
+          "agent_uncertain"
+        ],
+        "title": "EscalationReason",
+        "type": "string"
+      },
+      "EscalationUrgency": {
+        "enum": [
+          "routine",
+          "time_sensitive",
+          "urgent"
+        ],
+        "title": "EscalationUrgency",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "contact_options": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Contact Options",
+        "type": "array"
+      },
+      "created_at": {
+        "title": "Created At",
+        "type": "string"
+      },
+      "reason": {
+        "$ref": "#/$defs/EscalationReason"
+      },
+      "summary_for_navigator": {
+        "title": "Summary For Navigator",
+        "type": "string"
+      },
+      "urgency": {
+        "$ref": "#/$defs/EscalationUrgency"
+      }
+    },
+    "required": [
+      "reason",
+      "urgency",
+      "summary_for_navigator",
+      "contact_options"
+    ],
+    "title": "EscalationRecord",
+    "type": "object"
+  },
+  "SubmissionReceipt": {
+    "$defs": {
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Proof of what was handed off, and to whom.",
+    "properties": {
+      "channel": {
+        "title": "Channel",
+        "type": "string"
+      },
+      "confirmed_by_human": {
+        "title": "Confirmed By Human",
+        "type": "boolean"
+      },
+      "next_steps": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Next Steps",
+        "type": "array"
+      },
+      "package_digest": {
+        "default": "",
+        "description": "Short fingerprint of the exact draft and review that were approved. The receipt records which package the human said yes to, not merely that they said yes.",
+        "title": "Package Digest",
+        "type": "string"
+      },
+      "package_reference": {
+        "title": "Package Reference",
+        "type": "string"
+      },
+      "program_id": {
+        "$ref": "#/$defs/ProgramId"
+      },
+      "submitted_at": {
+        "title": "Submitted At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "program_id",
+      "package_reference",
+      "channel",
+      "confirmed_by_human"
+    ],
+    "title": "SubmissionReceipt",
+    "type": "object"
+  }
+}

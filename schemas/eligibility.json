@@ -1,0 +1,265 @@
+{
+  "EligibilityFindings": {
+    "$defs": {
+      "FindingStatus": {
+        "description": "How confident the screener is, in the only three flavours that matter.",
+        "enum": [
+          "likely_eligible",
+          "likely_ineligible",
+          "needs_human_review"
+        ],
+        "title": "FindingStatus",
+        "type": "string"
+      },
+      "ProgramFinding": {
+        "additionalProperties": false,
+        "description": "One program's screening result for one household or household member.",
+        "properties": {
+          "applies_to": {
+            "description": "Who this finding covers, e.g. 'the whole household' or 'the 7-year-old'.",
+            "title": "Applies To",
+            "type": "string"
+          },
+          "citation": {
+            "title": "Citation",
+            "type": "string"
+          },
+          "next_step": {
+            "title": "Next Step",
+            "type": "string"
+          },
+          "program_id": {
+            "$ref": "#/$defs/ProgramId"
+          },
+          "program_label": {
+            "title": "Program Label",
+            "type": "string"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/FindingStatus"
+          },
+          "threshold_summary": {
+            "description": "The rule applied, stated so the user can check it, e.g. 'at or below 138% FPL'.",
+            "title": "Threshold Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "program_id",
+          "program_label",
+          "status",
+          "applies_to",
+          "threshold_summary",
+          "rationale",
+          "citation",
+          "next_step"
+        ],
+        "title": "ProgramFinding",
+        "type": "object"
+      },
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "The full set of findings from one screening tool.",
+    "properties": {
+      "coverage_year": {
+        "title": "Coverage Year",
+        "type": "integer"
+      },
+      "disclaimer": {
+        "default": "This is a screening estimate, not an eligibility decision. Only Medi-Cal, Covered California, or the hospital itself can decide an application. Income counted by the agency may differ from what was entered here.",
+        "title": "Disclaimer",
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/ProgramFinding"
+        },
+        "title": "Findings",
+        "type": "array"
+      },
+      "fpl_percentage": {
+        "title": "Fpl Percentage",
+        "type": "number"
+      },
+      "state_code": {
+        "title": "State Code",
+        "type": "string"
+      }
+    },
+    "required": [
+      "state_code",
+      "coverage_year",
+      "fpl_percentage",
+      "findings"
+    ],
+    "title": "EligibilityFindings",
+    "type": "object"
+  },
+  "FplAssessment": {
+    "additionalProperties": false,
+    "description": "Income expressed as a percentage of the poverty line, with provenance.",
+    "properties": {
+      "annual_income_usd": {
+        "title": "Annual Income Usd",
+        "type": "number"
+      },
+      "basis": {
+        "description": "Which program family the guideline year was chosen for.",
+        "title": "Basis",
+        "type": "string"
+      },
+      "citation": {
+        "title": "Citation",
+        "type": "string"
+      },
+      "coverage_year": {
+        "title": "Coverage Year",
+        "type": "integer"
+      },
+      "fpl_percentage": {
+        "title": "Fpl Percentage",
+        "type": "number"
+      },
+      "guideline_effective_from": {
+        "title": "Guideline Effective From",
+        "type": "string"
+      },
+      "guideline_year": {
+        "title": "Guideline Year",
+        "type": "integer"
+      },
+      "household_size": {
+        "title": "Household Size",
+        "type": "integer"
+      },
+      "poverty_line_100_percent_usd": {
+        "title": "Poverty Line 100 Percent Usd",
+        "type": "integer"
+      },
+      "region": {
+        "title": "Region",
+        "type": "string"
+      },
+      "source_url": {
+        "title": "Source Url",
+        "type": "string"
+      },
+      "state_code": {
+        "title": "State Code",
+        "type": "string"
+      }
+    },
+    "required": [
+      "household_size",
+      "state_code",
+      "region",
+      "basis",
+      "coverage_year",
+      "guideline_year",
+      "guideline_effective_from",
+      "annual_income_usd",
+      "poverty_line_100_percent_usd",
+      "fpl_percentage",
+      "citation",
+      "source_url"
+    ],
+    "title": "FplAssessment",
+    "type": "object"
+  },
+  "ProgramFinding": {
+    "$defs": {
+      "FindingStatus": {
+        "description": "How confident the screener is, in the only three flavours that matter.",
+        "enum": [
+          "likely_eligible",
+          "likely_ineligible",
+          "needs_human_review"
+        ],
+        "title": "FindingStatus",
+        "type": "string"
+      },
+      "ProgramId": {
+        "description": "Every program this agent can screen for or draft an application to.",
+        "enum": [
+          "medi_cal_adult",
+          "medi_cal_child",
+          "medi_cal_non_magi",
+          "medi_cal_pregnancy",
+          "mcap",
+          "covered_ca_ptc",
+          "ca_state_premium_subsidy",
+          "hospital_financial_assistance"
+        ],
+        "title": "ProgramId",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "One program's screening result for one household or household member.",
+    "properties": {
+      "applies_to": {
+        "description": "Who this finding covers, e.g. 'the whole household' or 'the 7-year-old'.",
+        "title": "Applies To",
+        "type": "string"
+      },
+      "citation": {
+        "title": "Citation",
+        "type": "string"
+      },
+      "next_step": {
+        "title": "Next Step",
+        "type": "string"
+      },
+      "program_id": {
+        "$ref": "#/$defs/ProgramId"
+      },
+      "program_label": {
+        "title": "Program Label",
+        "type": "string"
+      },
+      "rationale": {
+        "title": "Rationale",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/FindingStatus"
+      },
+      "threshold_summary": {
+        "description": "The rule applied, stated so the user can check it, e.g. 'at or below 138% FPL'.",
+        "title": "Threshold Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "program_id",
+      "program_label",
+      "status",
+      "applies_to",
+      "threshold_summary",
+      "rationale",
+      "citation",
+      "next_step"
+    ],
+    "title": "ProgramFinding",
+    "type": "object"
+  }
+}

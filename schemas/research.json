@@ -1,0 +1,118 @@
+{
+  "CorpusPassage": {
+    "additionalProperties": false,
+    "description": "One passage the index matched, with the document it came from.",
+    "properties": {
+      "document_id": {
+        "title": "Document Id",
+        "type": "string"
+      },
+      "passage": {
+        "description": "The matched text, as published. Never paraphrased on the way here -- the agent quotes or summarises it, and it has to be able to see what it is summarising.",
+        "title": "Passage",
+        "type": "string"
+      },
+      "publisher": {
+        "title": "Publisher",
+        "type": "string"
+      },
+      "rank": {
+        "description": "1 for the best match.",
+        "title": "Rank",
+        "type": "integer"
+      },
+      "source_url": {
+        "title": "Source Url",
+        "type": "string"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rank",
+      "document_id",
+      "title",
+      "publisher",
+      "source_url",
+      "passage"
+    ],
+    "title": "CorpusPassage",
+    "type": "object"
+  },
+  "CorpusSearchResult": {
+    "$defs": {
+      "CorpusPassage": {
+        "additionalProperties": false,
+        "description": "One passage the index matched, with the document it came from.",
+        "properties": {
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "passage": {
+            "description": "The matched text, as published. Never paraphrased on the way here -- the agent quotes or summarises it, and it has to be able to see what it is summarising.",
+            "title": "Passage",
+            "type": "string"
+          },
+          "publisher": {
+            "title": "Publisher",
+            "type": "string"
+          },
+          "rank": {
+            "description": "1 for the best match.",
+            "title": "Rank",
+            "type": "integer"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rank",
+          "document_id",
+          "title",
+          "publisher",
+          "source_url",
+          "passage"
+        ],
+        "title": "CorpusPassage",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "What a corpus search found.",
+    "properties": {
+      "documents_indexed": {
+        "description": "How many documents the corpus holds in total. Present so that an empty result reads as 'not in these fourteen documents' rather than as 'no such rule exists'.",
+        "title": "Documents Indexed",
+        "type": "integer"
+      },
+      "passages": {
+        "items": {
+          "$ref": "#/$defs/CorpusPassage"
+        },
+        "title": "Passages",
+        "type": "array"
+      },
+      "question": {
+        "description": "The question as it was searched.",
+        "title": "Question",
+        "type": "string"
+      }
+    },
+    "required": [
+      "question",
+      "passages",
+      "documents_indexed"
+    ],
+    "title": "CorpusSearchResult",
+    "type": "object"
+  }
+}

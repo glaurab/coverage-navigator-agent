@@ -1,0 +1,90 @@
+{
+  "ToolFailure": {
+    "$defs": {
+      "ErrorCode": {
+        "description": "Machine-readable failure reasons.\n\nThe set is small on purpose. Each value implies a different recovery, and\nthe agent's instructions tell it what to do for each one, so adding a code\nmeans adding a recovery strategy.",
+        "enum": [
+          "INVALID_INPUT",
+          "MISSING_PREREQUISITE",
+          "UNSUPPORTED_JURISDICTION",
+          "UNSUPPORTED_COVERAGE_YEAR",
+          "STALE_REFERENCE_DATA",
+          "OUT_OF_SCOPE",
+          "CONFIRMATION_REQUIRED",
+          "CORPUS_UNAVAILABLE",
+          "INTERNAL_ERROR"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "A failed tool result. Never an exception, always a value.",
+    "properties": {
+      "error_code": {
+        "$ref": "#/$defs/ErrorCode"
+      },
+      "human_message": {
+        "description": "Plain-language explanation, safe to read out to the user verbatim.",
+        "title": "Human Message",
+        "type": "string"
+      },
+      "remediation": {
+        "description": "The concrete next step the agent should take to recover.",
+        "title": "Remediation",
+        "type": "string"
+      },
+      "status": {
+        "const": "error",
+        "default": "error",
+        "title": "Status",
+        "type": "string"
+      }
+    },
+    "required": [
+      "error_code",
+      "human_message",
+      "remediation"
+    ],
+    "title": "ToolFailure",
+    "type": "object"
+  },
+  "ToolSuccess": {
+    "additionalProperties": false,
+    "description": "A successful tool result.",
+    "properties": {
+      "citations": {
+        "description": "Authorities backing this result, quoted verbatim to the user.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Citations",
+        "type": "array"
+      },
+      "data": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+      },
+      "notes": {
+        "description": "Caveats the agent must surface to the user, such as which guideline year was applied or which rule is county-specific.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Notes",
+        "type": "array"
+      },
+      "status": {
+        "const": "success",
+        "default": "success",
+        "title": "Status",
+        "type": "string"
+      }
+    },
+    "required": [
+      "data"
+    ],
+    "title": "ToolSuccess",
+    "type": "object"
+  }
+}

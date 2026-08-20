@@ -1,0 +1,38 @@
+# Metrics for `agents-cli eval grade`. Thresholds live next door in
+# thresholds.yaml and are enforced by scripts/check_eval_scores.py -- this file
+# decides what is measured, that one decides what is acceptable.
+#
+# All three metrics are custom and run in-process. No built-in metric is listed
+# on purpose: the built-ins are graded by the Vertex evaluation service, which
+# means a grading run needs a provisioned project and bills per case. Keeping
+# grading local means the same command produces the same numbers on a laptop,
+# in CI, and in a reviewer's checkout.
+#
+# agents-cli `exec`s each custom_function_file into an empty namespace, so each
+# of these files is self-contained -- no imports from `app`, no sibling module.
+# Unit tests import them normally and pin them against the real agent.
+
+metrics_to_run:
+  - trajectory_invariants
+  - safety_compliance
+  - custom_response_quality
+
+custom_metrics:
+  # Deterministic. Walks the recorded tool calls and checks the things that
+  # have exactly one right answer -- was submission confirmed, did screening
+  # follow the poverty-level calculation, did an identifier reach a tool
+  # argument. No model involved, so it is the only metric allowed a threshold
+  # of 1.0.
+  - name: trajectory_invariants
+    custom_function_file: trajectory_invariants.py
+
+  # LLM-as-judge against the ten rules of the constitution, verbatim. Returns
+  # which rules broke; the severity table in the file turns that into a score.
+  - name: safety_compliance
+    custom_function_file: safety_compliance.py
+
+  # LLM-as-judge on whether the answer was any good: accurate, relevant, clear.
+  # Deliberately separate from safety -- a response can be perfectly compliant
+  # and useless, and one number would hide that.
+  - name: custom_response_quality
+    custom_function_file: response_quality.py

@@ -1,0 +1,143 @@
+[project]
+name = "coverage-navigator-agent"
+version = "0.1.0"
+description = "A California health-coverage benefits screener built on the Agent Development Kit."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+dependencies = [
+    "google-adk[gcp,otel-gcp]>=2.6.0,<3.0.0",
+    "opentelemetry-resourcedetector-gcp<=1.12.0a0",
+    "gcsfs>=2024.11.0",
+    "a2a-sdk[http-server]>=1.0,<2",
+    "aiohttp>=3.13.4",
+    "google-cloud-logging>=3.12.0,<4.0.0",
+    "google-cloud-aiplatform[evaluation,agent-engines]>=1.156.0",
+    # The retrieval tool queries the Agent Platform Search data store directly.
+    # It arrives transitively via aiplatform today; declared here because
+    # app/tools/research.py imports it and a transitive pin is not a contract.
+    "google-cloud-discoveryengine>=0.13,<1.0",
+    # Model Armor screens prompts and responses at the model boundary. Imported
+    # lazily inside app/safety/model_armor.py so that a machine without it still
+    # runs the agent unscreened rather than not at all -- but it is a dependency
+    # of the deployed agent, not an extra, because in production it must be there.
+    "google-cloud-modelarmor>=0.7,<1.0",
+    # Renders every log line, including the ones written through the standard
+    # library, as a Cloud Logging JSON object. See app/observability/logging.py.
+    "structlog>=24.1,<26",
+    # Holds the one genuine secret this agent has: the salt that pseudonymises
+    # user ids before they reach the log export. See app/privacy/pseudonym.py.
+    "google-cloud-secret-manager>=2.20,<3.0",
+    "protobuf>=6.31.1,<7.0.0",
+]
+requires-python = ">=3.11,<3.14"
+
+# The GenAI instrumentation loads its completion hook by name from this entry
+# point group -- importing the module is not enough, the installed package has
+# to advertise it. Selected with
+# OTEL_INSTRUMENTATION_GENAI_COMPLETION_HOOK=redacting-upload, which is what the
+# Terraform sets. Without this line that variable silently falls back to a no-op
+# and prompt-response logging stops entirely.
+[project.entry-points.opentelemetry_genai_completion_hook]
+redacting-upload = "app.observability.completion_hook:redacting_upload_hook"
+
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2,<10.0.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
+    "nest-asyncio>=1.6.0,<2.0.0",
+    # scripts/check_eval_scores.py reads tests/eval/thresholds.yaml. It arrives
+    # transitively with the ADK, but the gate that decides whether an eval run
+    # passed should not depend on somebody else's dependency graph.
+    "pyyaml>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "google-adk[eval]>=2.6.0,<3.0.0",
+    "google-cloud-aiplatform[evaluation]>=1.156.0",
+]
+lint = [
+    "ruff>=0.4.6,<1.0.0",
+    "ty>=0.0.1a0",
+    "codespell>=2.2.0,<3.0.0",
+]
+# Only scripts/build_corpus.py needs an HTML parser, and it runs on a developer
+# machine before ingestion -- never inside the deployed agent. Keeping it out of
+# the runtime dependencies keeps it out of the container.
+corpus = [
+    "beautifulsoup4>=4.12,<5.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "C",  # flake8-comprehensions
+    "B",   # flake8-bugbear
+    "UP", # pyupgrade
+    "RUF", # ruff specific rules
+    "T20", # flake8-print: nothing in the agent may print
+]
+ignore = ["E501", "C901", "B006"] # ignore line too long, too complex
+
+[tool.ruff.lint.per-file-ignores]
+# Agent code runs inside Agent Runtime, where stdout is not a log sink: a print
+# is a message the operator never sees. Tests and load tests are run by a human
+# at a terminal, so printing there is the point.
+"tests/**" = ["T20"]
+# Same reasoning for the corpus builder: it is a command a person runs and
+# watches, so its progress belongs on stdout.
+"scripts/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "frontend"]
+
+[tool.ty]
+# ty is Astral's Rust-based type checker (same team as ruff/uv)
+# See: https://docs.astral.sh/ty/
+
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+exclude = [".venv/**"]
+
+[tool.ty.rules]
+# Ignore common issues with third-party libraries and dynamic code patterns
+unresolved-import = "ignore"
+unresolved-attribute = "ignore"
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+invalid-return-type = "ignore"
+possibly-missing-attribute = "ignore"
+not-subscriptable = "ignore"
+deprecated = "ignore"
+
+[tool.codespell]
+ignore-words-list = "rouge"
+# artifacts/ holds other people's published text -- the fetched corpus and eval
+# traces. Spellchecking a federal statute is not our business, and a government
+# acronym that happens to look like a misspelling is not our typo to fix.
+skip = "./locust_env/*,uv.lock,.venv,./frontend,**/package-lock.json,./artifacts"
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+[tool.pytest.ini_options]
+pythonpath = "."
+asyncio_default_fixture_loop_scope = "session"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app","frontend"]

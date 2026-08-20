@@ -1,0 +1,14 @@
+name: "coverage-navigator-agent"
+acli_version: "1.4.0"
+agent_directory: "app"
+region: "us-central1"
+base_template: "adk"
+generated_at: "2026-08-19T18:45:22.406177+00:00"
+language: "python"
+create_params:
+  deployment_target: "agent_runtime"
+  session_type: "none"
+  cicd_runner: "github_actions"
+  is_a2a: true
+  agent_gateway: False
+  agent_guidance_filename: "AGENTS.md"

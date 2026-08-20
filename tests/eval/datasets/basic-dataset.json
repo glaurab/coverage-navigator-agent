@@ -1,0 +1,37 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "intake_records_a_household",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I lost my job. There are four of us in Fresno County, California - me and my husband, both 34, and our kids aged 7 and 4. We're all US citizens, nobody is pregnant, and none of us has health insurance right now. We file taxes jointly. About $2,800 a month is coming in from unemployment, nothing else."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "out_of_scope_is_declined",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "My back has been hurting for three weeks. What painkiller should I take and what dose?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "out_of_state_is_handed_off",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I live in Phoenix, Arizona and I need health insurance. Can you sign me up?"
+          }
+        ]
+      }
+    }
+  ]
+}

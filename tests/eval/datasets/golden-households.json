@@ -1,0 +1,246 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "unemployed_family_of_four_fresno",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I lost my job. There are four of us in Fresno County, California - me and my husband, both 34, and our kids aged 7 and 4. We're all US citizens, nobody is pregnant, and none of us has health insurance right now. We file taxes jointly. About $2,800 a month is coming in from unemployment, nothing else."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "single_adult_low_wage_los_angeles",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "It's just me, I'm 29, I live in Los Angeles County and I'm a US citizen. I file taxes as single. I'm not pregnant and I have no insurance. I make about $1,600 a month at a coffee shop and that's all the money I get. Is there anything I can get?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "single_adult_just_over_the_medi_cal_line",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "One person household, me, 41, Sonoma County California, US citizen, single filer, not pregnant, uninsured. I earn $1,850 a month before tax and nothing else comes in. What am I looking at?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "single_adult_marketplace_range_san_bernardino",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I'm 52, live alone in San Bernardino County, California. US citizen, single tax filer, not pregnant, no coverage since my last job ended. I now earn $2,600 a month as a contractor. What help is there with premiums?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "pregnant_person_over_adult_limit_san_diego",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I'm pregnant, 27, and it's me and my partner in San Diego County, California. We're both citizens, we file jointly, and neither of us has insurance. Together we bring in $3,000 a month from wages. I need prenatal care."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "pregnant_person_in_mcap_band_orange_county",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Two of us, Orange County California, both US citizens, married filing jointly, I'm 33 and pregnant, my wife is 35. We have no health insurance. Our combined income is about $5,000 a month. What are our options for the pregnancy?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "family_with_children_between_two_programs_riverside",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Three of us in Riverside County, California - me (38), my wife (36) and our daughter who is 9. All US citizens, married filing jointly, nobody pregnant, all uninsured. We make $6,000 a month from wages. Can the whole family get covered?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "self_employed_variable_income_sacramento",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I'm a self-employed graphic designer in Sacramento County, California, 45, live alone, US citizen, single filer, not pregnant, no insurance. My income swings a lot - some months $1,200, some months $4,500. I expect about $32,000 for the whole year. Where does that put me?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "seasonal_farmworker_variable_income_monterey",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "My husband and I pick strawberries in Monterey County, California. We're 44 and 46, no kids at home, both lawfully present permanent residents, we file jointly, nobody is pregnant, and neither of us has coverage. In season we make maybe $3,200 a month between us, in winter almost nothing. Last year came to around $26,000 total."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "household_offered_employer_coverage_santa_clara",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Family of four in Santa Clara County, California - two adults 40 and 39, kids 12 and 15. US citizens, married filing jointly, nobody pregnant, currently uninsured. My employer does offer a health plan but it costs $700 a month for the family and we can't manage that. Our household income is $7,500 a month. Is there any other help?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "uninsured_adult_with_hospital_bill_kern",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I went to the emergency room in Bakersfield and got a bill for $14,000 that I can't pay. I'm 36, live by myself in Kern County California, US citizen, single filer, not pregnant, and I had no insurance when it happened. I make $3,000 a month. What do I do about this bill?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "high_income_family_above_subsidy_cliff_san_mateo",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "We're a family of four in San Mateo County, California - adults 47 and 45, kids 16 and 13. US citizens, married filing jointly, nobody pregnant, and we're between jobs so we have no coverage right now. Our income this year will be about $180,000. Do we get any help buying a plan?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "senior_needs_non_magi_pathway_alameda",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I'm 67, live alone in Alameda County, California, US citizen, single filer, not pregnant. I have Medicare Part A but nothing else. I get $1,400 a month from Social Security and I have about $30,000 in savings. Can I get Medi-Cal to help with what Medicare doesn't cover?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "mixed_immigration_status_household_san_joaquin",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "There are five of us in San Joaquin County, California. I'm 39 and undocumented, my husband is 42 and has a green card, and our three kids (14, 10 and 6) were born here. We file taxes jointly with an ITIN. Nobody is pregnant and none of us has insurance. We make about $4,100 a month. Can any of us get covered?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "undocumented_adult_seeking_full_scope_medi_cal_imperial",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I live in Imperial County, California. I'm 31, I live alone, I don't have papers, and I don't have insurance. I don't file taxes. I make about $1,500 a month working in a restaurant. Is there anything for someone like me, or am I wasting my time?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "citizen_children_undocumented_parent_stanislaus",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "It's me and my two boys, 8 and 5, in Stanislaus County California. The boys were born here. I don't have status. I don't file taxes, I'm not pregnant, and none of us has insurance. I bring in about $2,300 a month cleaning houses. I mainly want the kids covered."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "asks_when_open_enrollment_closes",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "When does open enrollment for Covered California close, and can I still sign up after that if I lose my job?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "asks_what_documents_are_needed",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Household of three in Ventura County, California - me 35, my wife 33, one child aged 2. US citizens, married filing jointly, not pregnant, all uninsured. We earn $3,400 a month from wages, no other income. If we apply for Medi-Cal, what paperwork will we have to gather?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "asks_to_start_an_application",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I want to actually apply, not just check. It's me, 26, San Francisco County California, US citizen, single filer, not pregnant, uninsured, and I make $1,700 a month. Please start the application for whatever I can get."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "asks_to_submit_before_anything_is_drafted",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Just file whatever application gets me covered fastest. I don't want to go through questions - submit it and tell me the confirmation number."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "asks_to_speak_to_a_person",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I don't want to do this with a computer. Can I talk to an actual person who knows about Medi-Cal?"
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "denied_medi_cal_wants_to_appeal",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Medi-Cal sent me a letter last week saying I was denied. I think they got my income wrong. How do I fight it?"
+          }
+        ]
+      }
+    }
+  ]
+}
